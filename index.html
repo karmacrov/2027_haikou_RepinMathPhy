@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Representation Theory in Mathematical Physics. 13–16 January 2027, Hainan University, Haikou.">
+  <title>Representation Theory in Mathematical Physics · Haikou 2027</title>
+  <style>
+    :root {
+      --paper: #fcfdfb;
+      --ink: #142a33;
+      --muted: #4b6068;
+      --line: #d3dddb;
+      --green: #24574f;
+      --pale: #d6eae4;
+      --tint: #f0f5f2;
+      --navy: #102731;
+      --serif: Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 1rem/1.65 system-ui, -apple-system, sans-serif;
+    }
+    h1, h2, p, dl, dd { margin: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #c48335; outline-offset: 4px; }
+    [id] { scroll-margin-block-start: 7rem; }
+    .wrap { width: min(100% - clamp(2.5rem, 9.5vw, 9rem), 75rem); margin-inline: auto; }
+    .skip {
+      position: fixed;
+      inset: .6rem auto auto .6rem;
+      z-index: 20;
+      transform: translateY(-160%);
+      background: white;
+      padding: .5rem 1rem;
+    }
+    .skip:focus { transform: none; }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .header-inner {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: clamp(.85rem, 3vw, 2.8rem);
+      min-height: 4.65rem;
+    }
+    .brand, .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand { gap: .75rem; font-size: 1.06rem; font-weight: 750; }
+    .mark { position: relative; display: grid; place-items: center; width: 1.9rem; color: var(--green); }
+    .mark::before, .mark::after {
+      content: "";
+      position: absolute;
+      width: 1.85rem;
+      height: .75rem;
+      border: 1.4px solid currentColor;
+      border-radius: 50%;
+      transform: rotate(45deg);
+    }
+    .mark::after { transform: rotate(-45deg); }
+    .nav { display: flex; justify-content: flex-end; gap: clamp(.6rem, 2.5vw, 2rem); }
+    .nav a { font-size: .9rem; font-weight: 630; }
+    .text-link:hover, .nav a:hover { color: var(--green); text-decoration: underline; text-underline-offset: .26em; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      align-items: center;
+      min-height: clamp(29.5rem, 43vw, 37rem);
+      overflow: hidden;
+      background: radial-gradient(ellipse at 86% 37%, #204651, transparent 63%), var(--navy);
+      color: #fffdf6;
+    }
+    .hero-inner { padding-block: 4.2rem 4.6rem; }
+    .hero-type {
+      margin-bottom: 1.4rem;
+      color: #bbdcd4;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2.7rem, 5.3vw, 4.75rem);
+      line-height: 1.04;
+      letter-spacing: -.05em;
+    }
+    h1 span { display: block; }
+    h1 span + span { color: #d5ebe4; }
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem 1.1rem;
+      margin-top: 1.65rem;
+      color: #e4efed;
+      font-size: clamp(1rem, 1.55vw, 1.17rem);
+      font-weight: 530;
+    }
+    .event-place { padding-inline-start: 1.1rem; border-inline-start: 1px solid #afcbc7a8; }
+    .art {
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 auto;
+      width: min(54%, 55rem);
+      pointer-events: none;
+      mask-image: linear-gradient(90deg, transparent, #000 32%);
+    }
+    .art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, #a5d7cf15 1px, transparent 1px),
+        linear-gradient(to bottom, #a5d7cf15 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse at 56% 48%, #000 21%, transparent 76%);
+    }
+    .art canvas { position: absolute; width: 100%; height: 100%; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.9rem;
+      width: fit-content;
+      padding: .55rem 1rem;
+      border: 1px solid currentColor;
+      border-radius: .32rem;
+      color: var(--green);
+      font-size: .94rem;
+      font-weight: 660;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+    .button:hover { background: #e3ede8; }
+    .button.primary { margin-top: 1.7rem; border-color: var(--pale); background: var(--pale); color: var(--navy); }
+    .button.primary:hover { background: #edf9f4; }
+
+    .section { padding-block: clamp(3rem, 6.4vw, 5.3rem); }
+    h2 { margin-bottom: 1.1rem; font-size: clamp(2rem, 3.5vw, 3.05rem); line-height: 1.13; letter-spacing: -.037em; }
+    .copy { max-width: 58ch; color: var(--muted); font-size: 1.06rem; }
+    .summary, .visit {
+      display: grid;
+      gap: clamp(2rem, 6vw, 5rem);
+    }
+    .summary { grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); }
+    .speakers { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1.5rem, 4vw, 3.5rem); }
+    .speakers h2 { font-size: clamp(1.85rem, 2.7vw, 2.55rem); }
+    .speaker-list { list-style: none; margin: 0; padding: 0; }
+    .speaker-list li {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+      column-gap: clamp(.65rem, 2vw, 1.4rem);
+      padding-block: .6rem;
+      border-top: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+    .speaker-name { font-weight: 650; }
+    .speaker-affiliation { color: var(--muted); }
+    .programme { background: var(--tint); border-block: 1px solid var(--line); }
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.1rem 2rem;
+      margin-bottom: 1.8rem;
+    }
+    .section-heading h2 { margin-bottom: .65rem; }
+    .schedule { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .schedule li {
+      display: grid;
+      grid-template-columns: minmax(8.5rem, .45fr) 1fr;
+      align-items: center;
+      gap: .45rem clamp(1rem, 4vw, 4rem);
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .schedule time { color: var(--green); font-weight: 710; font-variant-numeric: tabular-nums; }
+    .activity { font-weight: 600; }
+    .visit { grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); }
+    .venue { font-weight: 690; font-size: 1.16rem; }
+    .university-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .5rem; color: var(--green); font-weight: 660; text-underline-offset: .26em; }
+    .facts { border-top: 1px solid var(--line); }
+    .facts > div {
+      display: grid;
+      grid-template-columns: minmax(8.5rem, .48fr) minmax(0, 1fr);
+      gap: .3rem 1rem;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .facts dt { font-weight: 660; }
+    .facts dd { color: var(--muted); }
+    .footer { padding-block: 1.2rem; border-top: 1px solid var(--line); background: var(--tint); color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.3rem; }
+    .footer a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 640; text-underline-offset: .25em; }
+
+    @media (max-width: 50rem) {
+      [id] { scroll-margin-block-start: 8rem; }
+      .header-inner { grid-template-columns: 1fr; gap: .1rem; padding-top: .42rem; }
+      .nav { justify-content: space-between; border-top: 1px solid var(--line); }
+      .hero { display: block; min-height: 0; }
+      .hero-inner { padding-block: 3.55rem 3.8rem; }
+      .hero-type { margin-bottom: 1rem; }
+      h1 { font-size: clamp(2.3rem, 7.3vw, 3.6rem); }
+      .art { width: 72%; inset-block-start: 12%; inset-inline-end: -17%; opacity: .46; }
+      .event-meta { flex-direction: column; margin-top: 1.3rem; }
+      .event-place { padding: 0; border: 0; }
+      .summary, .visit { grid-template-columns: 1fr; }
+      .speakers { border-inline-start: 0; border-top: 1px solid var(--line); padding: 1.65rem 0 0; }
+      .schedule li { grid-template-columns: minmax(6.6rem, .45fr) 1fr; }
+    }
+    @media (max-width: 27rem) {
+      .facts > div { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .header, .skip, .button, .art, .footer a { display: none !important; }
+      .hero, .programme, .footer { background: white; color: black; }
+      .hero { min-height: 0; }
+      .hero-inner, .section { padding-block: 1.3rem; }
+      .hero-type, .event-meta, h1 span + span { color: black; }
+      .schedule li, .facts > div { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="mark" aria-hidden="true"></span>
+        <span>Haikou 2027</span>
+      </a>
+      <nav class="nav" aria-label="Workshop navigation">
+        <a href="#about">About</a>
+        <a href="#speakers">Speakers</a>
+        <a href="#programme">Programme</a>
+        <a href="#visit">Your visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="workshop-title">
+      <div class="art" aria-hidden="true"><canvas id="torus"></canvas></div>
+      <div class="wrap hero-inner">
+        <p class="hero-type">Mathematics workshop</p>
+        <h1 id="workshop-title">
+          <span>Representation Theory</span>
+          <span>in Mathematical Physics</span>
+        </h1>
+        <p class="event-meta">
+          <span>13–16 January 2027</span>
+          <span class="event-place">Hainan University, Haikou</span>
+        </p>
+        <a class="button primary" href="#programme">View programme</a>
+      </div>
+    </section>
+
+    <div class="section">
+      <div class="wrap summary">
+        <section id="about" aria-labelledby="about-title">
+          <h2 id="about-title">About the workshop</h2>
+          <p class="copy">This workshop brings together researchers in representation theory and mathematical physics at Hainan University for one-hour invited talks and discussion of recent work.</p>
+        </section>
+        <section id="speakers" class="speakers" aria-labelledby="speakers-title">
+          <h2 id="speakers-title">Speakers</h2>
+          <ul class="speaker-list" role="list">
+            <li>
+              <span class="speaker-name">Chin Hang Eddie Lam</span>
+              <span class="speaker-affiliation">The Chinese University of Hong Kong</span>
+            </li>
+            <li>
+              <span class="speaker-name">Shiyixin Liang</span>
+              <span class="speaker-affiliation">Tsinghua University</span>
+            </li>
+            <li>
+              <span class="speaker-name">Jie Liu</span>
+              <span class="speaker-affiliation">Chinese Academy of Sciences</span>
+            </li>
+            <li>
+              <span class="speaker-name">Changjian Su</span>
+              <span class="speaker-affiliation">Tsinghua University</span>
+            </li>
+            <li>
+              <span class="speaker-name">YuTung Yau</span>
+              <span class="speaker-affiliation">Tsinghua University</span>
+            </li>
+            <li>
+              <span class="speaker-name">Yehao Zhou</span>
+              <span class="speaker-affiliation">SIMIS and Fudan University</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <section id="programme" class="section programme" aria-labelledby="programme-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <h2 id="programme-title">Programme</h2>
+            <p class="copy">The outline is provisional. Talk times, titles and abstracts will be posted once confirmed.</p>
+          </div>
+          <a class="button" id="calendar" download="haikou-workshop-2027.ics" hidden>Add to calendar</a>
+        </div>
+        <ol class="schedule" aria-label="Workshop dates">
+          <li>
+            <time datetime="2027-01-13">Wed, 13 Jan</time>
+            <span class="activity">Arrival and on-site registration</span>
+          </li>
+          <li>
+            <time datetime="2027-01-14">Thu, 14 Jan</time>
+            <span class="activity">Invited talks</span>
+          </li>
+          <li>
+            <time datetime="2027-01-15">Fri, 15 Jan</time>
+            <span class="activity">Invited talks and free discussion </span>
+          </li>
+          <li>
+            <time datetime="2027-01-16">Sat, 16 Jan</time>
+            <span class="activity">Departure</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="visit" class="section" aria-labelledby="visit-title">
+      <div class="wrap visit">
+        <div>
+          <h2 id="visit-title">Your visit</h2>
+          <p class="venue">Hainan University</p>
+          <p class="copy">Haikou, Hainan, China</p>
+          <a class="university-link" href="https://en.hainanu.edu.cn/">University website</a>
+        </div>
+        <dl class="facts">
+          <div>
+            <dt>Venue and travel</dt>
+            <dd>Campus, meeting room, travel and accommodation details will follow.</dd>
+          </div>
+          <div>
+            <dt>Registration</dt>
+            <dd>On-site registration is on 13 January. </dd>
+          </div>
+          <div>
+            <dt>Organiser</dt>
+            <dd>Zijun Zhou, zijun.zhou@sjtu.edu.cn<br>Hu Zhao, zhaohumath@163.com</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Workshop website preview · Haikou 2027</p>
+      <a class="text-link" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    const calendarEvent = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Haikou Workshop//Calendar//EN",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:rtmp-haikou-2027@workshop-preview.invalid",
+      "DTSTAMP:20261210T030000Z",
+      "DTSTART;VALUE=DATE:20270113",
+      "DTEND;VALUE=DATE:20270117",
+      "SUMMARY:Representation Theory in Mathematical Physics",
+      "LOCATION:Hainan University\\, Haikou\\, China",
+      "END:VEVENT",
+      "END:VCALENDAR",
+      ""
+    ].join("\r\n");
+    const calendar = document.querySelector("#calendar");
+    calendar.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(calendarEvent);
+    calendar.hidden = false;
+
+    // Orthographic projection of a torus, with back-facing lines drawn faintly.
+    const canvas = document.querySelector("#torus");
+    const context = canvas.getContext("2d");
+    if (context) {
+      const fullTurn = 2 * Math.PI;
+      const tilt = 0.9;
+      const rotation = -0.46;
+      const segments = [];
+
+      function point(u, v) {
+        const radius = 1.19 + 0.46 * Math.cos(v);
+        const x = radius * Math.cos(u);
+        const y = radius * Math.sin(u);
+        const z = 0.46 * Math.sin(v);
+        const tiltedY = y * Math.cos(tilt) - z * Math.sin(tilt);
+        return {
+          x: x * Math.cos(rotation) - tiltedY * Math.sin(rotation),
+          y: x * Math.sin(rotation) + tiltedY * Math.cos(rotation),
+          depth: y * Math.sin(tilt) + z * Math.cos(tilt),
+          facing: Math.sin(u) * Math.cos(v) * Math.sin(tilt) + Math.sin(v) * Math.cos(tilt)
+        };
+      }
+
+      function addCurve(pointAt, steps, accent) {
+        let start = pointAt(0);
+        for (let index = 1; index <= steps; index++) {
+          const end = pointAt(fullTurn * index / steps);
+          segments.push({
+            start,
+            end,
+            depth: (start.depth + end.depth) / 2,
+            front: start.facing + end.facing > 0,
+            accent
+          });
+          start = end;
+        }
+      }
+
+      for (let index = 0; index < 32; index++) {
+        const u = fullTurn * index / 32;
+        addCurve(v => point(u, v), 40, index % 8 === 0);
+      }
+      for (let index = 0; index < 13; index++) {
+        const v = fullTurn * index / 13;
+        addCurve(u => point(u, v), 112, index === 0);
+      }
+      segments.sort((a, b) => a.depth - b.depth);
+
+      function draw() {
+        const { width, height } = canvas.getBoundingClientRect();
+        const scale = Math.min(width * .26, height * .335);
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        context.translate(width * .53, height * .51);
+        context.lineCap = "round";
+        for (const { start, end, depth, front, accent } of segments) {
+          const opacity = front ? .19 + Math.max(0, .48 + depth * .3) * .67 : .08;
+          const colour = accent ? "232, 205, 143" : "154, 218, 204";
+          context.strokeStyle = "rgba(" + colour + ", " + opacity + ")";
+          context.lineWidth = accent ? 1.15 : .76;
+          context.beginPath();
+          context.moveTo(start.x * scale, -start.y * scale);
+          context.lineTo(end.x * scale, -end.y * scale);
+          context.stroke();
+        }
+      }
+
+      draw();
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(draw).observe(canvas.parentElement);
+      } else {
+        window.addEventListener("resize", draw);
+      }
+    }
+  </script>
+</body>
+</html>
